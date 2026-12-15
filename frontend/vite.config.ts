@@ -16,7 +16,7 @@ export default defineConfig(({ mode }) => {
       },
     },
     server: {
-      host: '0.0.0.0',
+      host: env.VITE_HOST || 'localhost',
       port: parseInt(env.VITE_PORT || '5173'),
       strictPort: false, // Automatically try next port if in use
       allowedHosts: [
