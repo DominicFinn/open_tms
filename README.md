@@ -240,6 +240,8 @@ npm run dev
 - **Backend API**: http://localhost:3001
 - **API Documentation**: http://localhost:3001/docs
 
+The frontend dev server only listens on localhost. To reach it from another device, set `VITE_HOST=0.0.0.0` in `frontend/.env`.
+
 ### First Time Setup
 
 1. **Seed the database with sample data:**
