@@ -240,6 +240,20 @@ npm run dev
 - **Backend API**: http://localhost:3001
 - **API Documentation**: http://localhost:3001/docs
 
+#### API base URL (`VITE_API_URL`)
+
+`VITE_API_URL` is the origin the frontend sends API requests to. Call sites append `/api/v1/...` themselves, so set it to an origin without a path. Trailing slashes and a trailing `/api` or `/api/v1` are normalised automatically. Use `/api` or `/` when a reverse proxy serves the UI and the API on one host.
+
+```bash
+# Direct backend
+VITE_API_URL=http://localhost:3001
+
+# Same-origin reverse proxy or tunnel
+VITE_API_URL=/api
+```
+
+If nginx or ngrok sits in front of both apps, proxy `/api/*` to the backend service and forward the original host header. An absolute origin also works, for example `VITE_API_URL=https://your-tunnel.ngrok-free.dev`.
+
 ### First Time Setup
 
 1. **Seed the database with sample data:**
